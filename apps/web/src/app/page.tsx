@@ -21,7 +21,8 @@ async function getOverview() {
     supabase.from("reservations").select("id", { count: "exact", head: true }),
     supabase.from("rooms").select("id", { count: "exact", head: true }),
     supabase.from("guests").select("id", { count: "exact", head: true }),
-    supabase.from("reservations").select("id", { count: "exact", head: true }).eq("status", "confirmed").gte("check_in", new Date().toISOString().slice(0, 10)).lte("check_in", new Date(Date.now() + 86400000).toISOString().slice(0, 10))
+    supabase.from("reservations").select("id", { count: "exact", head: true }).eq("status", "confirmed").gte("check_in", new Date().toISOString().slice(0, 10)).lte("check_in", new Date(Date.now() + 86400000).toISOString().slice(0, 10)),
+    supabase.from("hotels").select("id", { count: "exact", head: true })
   ]);
   return { configured: true, user, reservations: reservations.count ?? 0, rooms: rooms.count ?? 0, guests: guests.count ?? 0, arrivals: arrivals.count ?? 0, hotelCount: hotels.count ?? 0 };
 }
