@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "../coming.css";
 import { ArrowLeft, Construction, Sparkles } from "lucide-react";
 
 const names: Record<string,string> = {
