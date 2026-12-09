@@ -1,0 +1,1 @@
+-- Applied to Supabase project xurmihnlrfrbmmqhlzqh as initial_codewax_hotel_core. See migration plan for rationale.\n-- Schema tables, RLS, and role helpers are tracked in the initial database migration.
