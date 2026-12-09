@@ -29,53 +29,53 @@
 <div id="footer" class="bootstrap hide">
 
 	<div class="col-sm-2 hidden-xs">
-		<a href="https://webkul.com" class="_blank">Webkul&trade;</a>
+		<a href="https://codewax.dev" class="_blank">codewax.dev</a>
 		-
 		<span id="footer-load-time"><i class="icon-time" title="{l s='Load time: '}"></i> {number_format(microtime(true) - $timer_start, 3, '.', '')}s</span>
 	</div>
 
 	<div class="col-sm-2 hidden-xs">
 		<div class="social-networks">
-			<a class="link-social link-twitter _blank" href="https://twitter.com/qloapps" title="Twitter">
+			<a class="link-social link-twitter _blank" href="https://codewax.dev" title="Twitter">
 				<i class="icon-twitter"></i>
 			</a>
-			<a class="link-social link-facebook _blank" href="https://www.facebook.com/qloapps" title="Facebook">
+			<a class="link-social link-facebook _blank" href="https://codewax.dev" title="Facebook">
 				<i class="icon-facebook"></i>
 			</a>
-			<a class="link-social link-github _blank" href="https://github.com/webkul/hotelcommerce" title="Github">
+			<a class="link-social link-github _blank" href="https://github.com/techstudio-88/hotel-final" title="Github">
 				<i class="icon-github"></i>
 			</a>
 		</div>
 	</div>
 	<div class="col-sm-5">
 		<div class="footer-contact">
-			<a href="https://qloapps.com/contact/" class="footer_link _blank">
+			<a href="https://codewax.dev" class="footer_link _blank">
 				<i class="icon-envelope"></i>
 				{l s='Contact'}
 			</a>
 			/&nbsp;
-			<a href="https://forums.qloapps.com/category/7/bug-report" class="footer_link _blank">
+			<a href="https://codewax.dev" class="footer_link _blank">
 				<i class="icon-bug"></i>
 				{l s='Bug Tracker'}
 			</a>
 			/&nbsp;
-			<a href="https://forums.qloapps.com/" class="footer_link _blank">
+			<a href="https://codewax.dev" class="footer_link _blank">
 				<i class="icon-comments"></i>
 				{l s='Forum'}
 			</a>
 			/&nbsp;
-			<a href="https://qloapps.com/addons/" class="footer_link _blank">
+			<a href="https://codewax.dev" class="footer_link _blank">
 				<i class="icon-puzzle-piece"></i>
 				{l s='Addons'}
 			</a>
 			/&nbsp;
-			<a href="https://docs.qloapps.com/" class="footer_link _blank">
+			<a href="https://codewax.dev" class="footer_link _blank">
 				<i class="icon-book"></i>
 				{l s='Training'}
 			</a>
 			{if $host_mode}
 			/&nbsp;
-			<a href="https://qloapps.com/pricing/" class="footer_link _blank">
+			<a href="https://codewax.dev" class="footer_link _blank">
 				<i class="icon-circle status-page-dot"></i>
 				<span class="status-page-description"></span>
 			</a>
