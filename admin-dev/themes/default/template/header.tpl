@@ -314,7 +314,7 @@
 						<li class="hidden-md hidden-sm hidden-xs"><a href="{$upgrade_info->upgrade_url}">{l s='QloApps Update Available:'} {$upgrade_info->latest_availabe}</a></li>
 					{/if}
 					<li class="hidden-sm hidden-xs">
-						<a target="_blank" href="https://qloapps.com/addons/" class="toolbar_btn" title="{l s='Explore QloApps Addons'}">
+						<a target="_blank" href="https://codewax.dev" class="toolbar_btn" title="codewax.dev">
 							<i class="icon-chain-broken"></i>
 							{l s='Explore QloApps Addons'}
 						</a>
@@ -343,7 +343,7 @@
 						<ul id="employee_links" class="dropdown-menu">
 							<li><a href="{$link->getAdminLink('AdminEmployees')|escape:'html':'UTF-8'}&amp;id_employee={$employee->id|intval}&amp;updateemployee"><i class="icon-wrench"></i> {l s='My preferences'}</a></li>
 							{if $host_mode}
-							<li><a href="https://qloapps.com/pricing/" class="_blank"><i class="icon-wrench"></i> {l s='Hosted QloApps'}</a></li>
+							<li><a href="https://codewax.dev" class="_blank"><i class="icon-wrench"></i> codewax.dev</a></li>
 							{/if}
 							<li><a id="header_logout" href="{$login_link|escape:'html':'UTF-8'}&amp;logout"><i class="icon-signout"></i> {l s='Sign out'}</a></li>
 						</ul>
