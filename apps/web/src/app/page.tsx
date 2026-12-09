@@ -14,16 +14,16 @@ const nav = [
 
 async function getOverview() {
   const supabase = await createClient();
-  if (!supabase) return { configured: false, user: null, reservations: 0, rooms: 0, guests: 0, arrivals: 0 };
+  if (!supabase) return { configured: false, user: null, reservations: 0, rooms: 0, guests: 0, arrivals: 0, hotelCount: 0 };
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { configured: true, user: null, reservations: 0, rooms: 0, guests: 0, arrivals: 0 };
-  const [reservations, rooms, guests, arrivals] = await Promise.all([
+  if (!user) return { configured: true, user: null, reservations: 0, rooms: 0, guests: 0, arrivals: 0, hotelCount: 0 };
+  const [reservations, rooms, guests, arrivals, hotels] = await Promise.all([
     supabase.from("reservations").select("id", { count: "exact", head: true }),
     supabase.from("rooms").select("id", { count: "exact", head: true }),
     supabase.from("guests").select("id", { count: "exact", head: true }),
     supabase.from("reservations").select("id", { count: "exact", head: true }).eq("status", "confirmed").gte("check_in", new Date().toISOString().slice(0, 10)).lte("check_in", new Date(Date.now() + 86400000).toISOString().slice(0, 10))
   ]);
-  return { configured: true, user, reservations: reservations.count ?? 0, rooms: rooms.count ?? 0, guests: guests.count ?? 0, arrivals: arrivals.count ?? 0 };
+  return { configured: true, user, reservations: reservations.count ?? 0, rooms: rooms.count ?? 0, guests: guests.count ?? 0, arrivals: arrivals.count ?? 0, hotelCount: hotels.count ?? 0 };
 }
 
 export default async function Home() {
