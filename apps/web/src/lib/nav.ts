@@ -4,7 +4,7 @@ export type NavGroup={label:string;icon:LucideIcon;href?:string;ready?:boolean;i
 export const NAV:NavGroup[]=[
  {label:"Dashboard",icon:LayoutDashboard,href:"/",ready:true},
  {label:"Hotel Reservation System",icon:Hotel,items:[{label:"Book Now",href:"/reservations/new",ready:true},{label:"Manage Hotel",href:"/hotel"},{label:"Property Types",href:"/property-types"},{label:"Amenities",href:"/amenities"},{label:"Order Refund Rules",href:"/refund-rules"},{label:"Order Refund Requests",href:"/refund-requests"},{label:"General Settings",href:"/settings"}]},
- {label:"Catalog",icon:BedDouble,items:[{label:"Manage Room Types & Rooms",href:"/rooms",ready:true},{label:"Rate Plans",href:"/rate-plans",ready:true},{label:"Features",href:"/features"}]},
+ {label:"Catalog",icon:BedDouble,items:[{label:"Manage Room Types & Rooms",href:"/rooms",ready:true},{label:"Rate Plans",href:"/rate-plans",ready:true},{label:"Features",href:"/features",ready:true}]},
  {label:"Orders",icon:CalendarPlus,items:[{label:"Bookings",href:"/reservations",ready:true},{label:"Invoices",href:"/invoices",ready:true},{label:"Payment Receipts",href:"/payments",ready:true},{label:"Credit Slips",href:"/credit-slips"},{label:"Room Statuses",href:"/room-statuses",ready:true},{label:"Order Statuses",href:"/order-statuses"}]},
  {label:"Customers",icon:Users,items:[{label:"Guests",href:"/guests",ready:true},{label:"Addresses",href:"/addresses"},{label:"Groups",href:"/groups"},{label:"Customer Service",href:"/customer-service"}]},
  {label:"Price Rules",icon:Percent,items:[{label:"Cart Rules",href:"/cart-rules"},{label:"Catalog Price Rules",href:"/price-rules"}]},
