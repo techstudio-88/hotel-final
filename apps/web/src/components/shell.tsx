@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ChevronDown, Hotel, Menu } from "lucide-react";
+import { ChevronDown, Hotel, LogOut, Menu } from "lucide-react";
+import { signOutAction } from "@/app/auth/actions";
 import { NAV } from "@/lib/nav";
 import "@/app/ops.css";
 
@@ -37,7 +38,7 @@ export function Shell({ active, title, hotelName = "CodeWax", children }: { acti
         <header className="topbar">
           <label htmlFor="nav-toggle" className="menu-btn" aria-label="Open menu"><Menu size={22} /></label>
           <div className="breadcrumbs">Workspace <span>/</span> <b>{title}</b></div>
-          <div className="top-actions"><span className="live-dot" /><span className="top-hotel">{hotelName}</span><div className="avatar small-avatar">CW</div></div>
+          <div className="top-actions"><span className="live-dot" /><span className="top-hotel">{hotelName}</span><div className="avatar small-avatar">CW</div><form action={signOutAction}><button className="top-logout" type="submit" aria-label="Sign out"><LogOut size={16}/><span>Sign out</span></button></form></div>
         </header>
         <div className="content">{children}</div>
       </section>
