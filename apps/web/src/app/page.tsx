@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { ArrowUpRight, BedDouble, CalendarDays, Sparkles, Users } from "lucide-react";
+import { ArrowUpRight, BedDouble, CalendarDays, Plus, Sparkles, Users } from "lucide-react";
 import Link from "next/link";
 import { Shell } from "@/components/shell";
 
@@ -32,7 +32,7 @@ export default async function Home() {
           <h1>Good day. <span>Let’s make today seamless.</span></h1>
           <p className="subtitle">Your operations overview, all in one place.</p>
         </div>
-        <span className="date-button"><CalendarDays size={15} /> {new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date())}</span>
+        <div className="welcome-actions"><Link className="primary-cta" href="/reservations/new"><Plus size={16} /> New booking</Link><span className="date-button"><CalendarDays size={15} /> {new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date())}</span></div>
       </div>
       {!data.configured ? <div className="notice"><b>Connect your Supabase project to activate CodeWax.</b><p>Add the public Supabase URL and publishable key in Vercel environment variables.</p></div>
         : !data.user ? <div className="notice"><b>Please sign in to see your hotel.</b><p>Sign in with the account created for your property.</p><Link className="notice-link" href="/login">Sign in <ArrowUpRight size={14} /></Link></div>
