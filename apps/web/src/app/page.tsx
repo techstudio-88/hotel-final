@@ -37,7 +37,7 @@ export default async function Home() {
       {!data.configured ? <div className="notice"><b>Connect your Supabase project to activate CodeWax.</b><p>Add the public Supabase URL and publishable key in Vercel environment variables.</p></div>
         : !data.user ? <div className="notice"><b>Please sign in to see your hotel.</b><p>Sign in with the account created for your property.</p><Link className="notice-link" href="/login">Sign in <ArrowUpRight size={14} /></Link></div>
         : data.hotelCount === 0 ? <div className="notice"><b>Set up your first hotel.</b><p>Your account is signed in but not linked to a property yet.</p><Link className="notice-link" href="/setup">Set up hotel <ArrowUpRight size={14} /></Link></div> : null}
-      <div className="section-heading"><div><h2>Today at a glance</h2><p>Live totals from your hotel</p></div><span className="updated">● LIVE DATA</span></div>
+      <div className="section-heading"><div><h2>Today at a glance</h2><p>Live totals from your hotel</p></div><span className="updated">{live ? "● LIVE DATA" : "● AWAITING SETUP"}</span></div>
       <div className="metric-grid">
         <Metric icon={<CalendarDays size={18} />} label="Bookings" value={live ? String(data.reservations) : "—"} note="All recorded bookings" />
         <Metric icon={<BedDouble size={18} />} label="Rooms" value={live ? String(data.rooms) : "—"} note="Registered inventory" />
