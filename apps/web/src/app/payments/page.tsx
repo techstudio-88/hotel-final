@@ -1,0 +1,7 @@
+import {Shell} from "@/components/shell";
+import {requireHotel,money} from "@/lib/hotel";
+export default async function Payments(){
+ const {supabase,hotel}=await requireHotel();
+ const {data}=await supabase.from("payments").select("id,amount,currency_code,method,status,provider_reference,paid_at,reservations(confirmation_code,guests(first_name,last_name))").order("created_at",{ascending:false}).limit(200);
+ return <Shell active="/payments" title="Payment Receipts" hotelName={hotel.name}><section className="ops-card"><h2>Payment receipts</h2>{!data?.length?<p>No payments recorded yet.</p>:<div className="ops-table-wrap"><table className="ops-table"><thead><tr><th>Receipt</th><th>Booking</th><th>Guest</th><th>Method</th><th>Amount</th><th>Status</th><th>Paid at</th></tr></thead><tbody>{data.map((p:any)=><tr key={p.id}><td data-label="Receipt">{p.id.slice(0,8).toUpperCase()}</td><td data-label="Booking">{p.reservations?.confirmation_code}</td><td data-label="Guest">{p.reservations?.guests?.first_name} {p.reservations?.guests?.last_name}</td><td data-label="Method">{p.method}</td><td data-label="Amount">{money(p.amount,p.currency_code)}</td><td data-label="Status"><span className="badge">{p.status}</span></td><td data-label="Paid at">{p.paid_at?new Date(p.paid_at).toLocaleString("en-IN"):"—"}</td></tr>)}</tbody></table></div>}</section></Shell>;
+}
