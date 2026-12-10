@@ -91,10 +91,17 @@ The target production platform is **Next.js on Vercel + Supabase (PostgreSQL, Au
 - [x] Initial repository architecture inspected
 - [ ] Complete screen and route inventory
 - [ ] Complete module, hook, and integration inventory
-- [ ] Next.js application scaffold
-- [ ] Supabase schema and RLS migrations
-- [ ] Visual parity implementation
-- [ ] Feature-by-feature migration and tests
-- [ ] Production cutover
+- [x] Next.js application scaffold, shared workspace shell, responsive navigation, Supabase SSR client, and health route
+- [x] Core hotel/member/room/guest/reservation/payment/restaurant schema and initial RLS migrations
+- [~] Core operations screens: dashboard, reservations, rooms, guests, housekeeping, restaurant, employees, taxes, reports, invoices, payments, rate plans, room features, and audit log
+- [ ] Complete screen and route inventory (public storefront, guest account, admin, every QloApps module)
+- [ ] Complete module, hook, scheduled-task, email, PDF, webservice, and integration inventory
+- [ ] Visual parity implementation against captured QloApps screenshots at desktop and mobile sizes
+- [ ] Complete remaining modules, permissions, persistence, email/document flows, and acceptance tests
+- [ ] Data migration and reconciliation from the actual QloApps MySQL database
+- [ ] Production build, security, end-to-end, and cross-tenant isolation verification
+- [ ] Production cutover and rollback rehearsal
 
-This branch is a migration workstream, not a production-ready replacement yet.
+Recent frontend work on `migration/nextjs-supabase` includes the CodeWax hospitality palette, dashboard booking CTA, sign-out, accurate data-readiness indicator, rate-plan management, room-feature management, and read-only audit log. These additions have not yet passed a production build or end-to-end test.
+
+**Release gate:** the existing QloApps implementation remains intact. Do not attach this migration branch to the production domain or replace the current site until parity and verification gates pass. Vercel API access for the known `codewax` project/team currently returns `403 Forbidden`, so deployment access must be restored before a release can be created.
