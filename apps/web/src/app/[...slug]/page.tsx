@@ -1,21 +1,22 @@
 import Link from "next/link";
-import "../coming.css";
-import { ArrowLeft, Construction, Sparkles } from "lucide-react";
+import { Construction } from "lucide-react";
+import { Shell } from "@/components/shell";
+import { titleFor } from "@/lib/nav";
 
-const names: Record<string,string> = {
-  reservations: "Reservations",
-  rooms: "Rooms & inventory",
-  guests: "Guests",
-  restaurant: "Restaurant",
-  payments: "Payments",
-  operations: "Tasks & operations",
-  settings: "Settings",
-  help: "Help centre"
-};
-
-export default async function NotMigrated({ params }: { params: Promise<{slug:string[]}> }) {
+export default async function NotMigrated({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
-  const section = slug[0] ?? "workspace";
-  const title = names[section] ?? slug.map((part)=>part.replace(/-/g," ")).join(" / ");
-  return <main className="coming-wrap"><section className="coming-card"><div className="coming-mark"><Construction size={24}/></div><div className="eyebrow"><Sparkles size={13}/> CODEWAX MIGRATION</div><h1>{title}</h1><p>This area is included in the migration roadmap. Its QloApps workflows are being mapped before the live Next.js version is enabled, so this page will not pretend that unfinished actions are working.</p><div className="coming-progress"><span/><span/><span/></div><small>PHASED FEATURE MIGRATION</small><Link href="/" className="back-link"><ArrowLeft size={15}/> Back to overview</Link></section></main>;
+  const path = "/" + slug.join("/");
+  const title = titleFor(path) ?? slug.map((p) => p.replace(/-/g, " ")).join(" / ");
+  return (
+    <Shell active={path} title={title}>
+      <div className="panel-card" style={{ maxWidth: 560 }}>
+        <div className="empty-state">
+          <div className="empty-icon"><Construction size={22} /></div>
+          <b>{title}</b>
+          <p>This QloApps section is not migrated yet. It will be switched on only when its real workflow works, so nothing here pretends to work.</p>
+          <p style={{ marginTop: 16 }}><Link className="notice-link" href="/">Back to dashboard</Link></p>
+        </div>
+      </div>
+    </Shell>
+  );
 }

@@ -35,8 +35,8 @@ export default async function Rooms({ searchParams }: { searchParams: Promise<{ 
         {(rooms ?? []).length === 0 ? <p>No rooms yet. Add a room type, then add rooms.</p> :
           <div className="ops-table-wrap"><table className="ops-table"><thead><tr><th>Room</th><th>Type</th><th>Floor</th><th>Status</th></tr></thead><tbody>
             {(rooms ?? []).map((r) => (
-              <tr key={r.id}><td>{r.room_number}</td><td>{(r.room_types as unknown as { name: string } | null)?.name}</td><td>{r.floor_label}</td>
-                <td><form action={setRoomStatus} className="ops-actions"><input type="hidden" name="id" value={r.id} />
+              <tr key={r.id}><td data-label="Room">{r.room_number}</td><td data-label="Type">{(r.room_types as unknown as { name: string } | null)?.name}</td><td data-label="Floor">{r.floor_label}</td>
+                <td data-label="Status"><form action={setRoomStatus} className="ops-actions"><input type="hidden" name="id" value={r.id} />
                   <select name="status" defaultValue={r.status}>{STATUSES.map((s) => <option key={s} value={s}>{s.replace("_", " ")}</option>)}</select>
                   <button className="ops-btn">Save</button></form></td></tr>))}
           </tbody></table></div>}

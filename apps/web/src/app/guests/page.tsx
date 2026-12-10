@@ -20,7 +20,7 @@ export default async function Guests({ searchParams }: { searchParams: Promise<{
       </form>
       <div className="ops-card"><h3>Guest directory ({(data ?? []).length})</h3>
         {(data ?? []).length === 0 ? <p>No guests yet.</p> : <div className="ops-table-wrap"><table className="ops-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead><tbody>
-          {(data ?? []).map((g) => <tr key={g.id}><td>{g.first_name} {g.last_name}</td><td>{g.email}</td><td>{g.phone}</td></tr>)}</tbody></table></div>}
+          {(data ?? []).map((g) => <tr key={g.id}><td data-label="Name">{g.first_name} {g.last_name}</td><td data-label="Email">{g.email}</td><td data-label="Phone">{g.phone}</td></tr>)}</tbody></table></div>}
       </div>
     </Shell>
   );

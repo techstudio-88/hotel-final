@@ -24,7 +24,7 @@ export default async function Reservations({ searchParams }: { searchParams: Pro
       {sp.error && <div className="flash err">{friendly(sp.error)}</div>}
       {sp.ok && <div className="flash ok">{sp.ok}</div>}
       <div className="ops-card">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="ops-head">
           <h2>Reservations</h2><Link className="ops-btn primary" href="/reservations/new">New reservation</Link>
         </div>
         {rows.length === 0 ? <p>No reservations yet. Create the first booking to see it here.</p> : (
@@ -35,13 +35,13 @@ export default async function Reservations({ searchParams }: { searchParams: Pro
               const bal = Number(r.grand_total) - paid;
               return (
                 <tr key={r.id}>
-                  <td>{r.confirmation_code}</td>
-                  <td>{r.guests?.first_name} {r.guests?.last_name}</td>
-                  <td>{r.reservation_rooms.map((x) => x.rooms?.room_number).join(", ")}</td>
-                  <td>{r.check_in} → {r.check_out}</td>
-                  <td><span className="badge">{r.status.replace("_", " ")}</span></td>
-                  <td>{money(bal, r.currency_code)} <small>of {money(r.grand_total, r.currency_code)}</small></td>
-                  <td><div className="ops-actions">
+                  <td data-label="Code">{r.confirmation_code}</td>
+                  <td data-label="Guest">{r.guests?.first_name} {r.guests?.last_name}</td>
+                  <td data-label="Rooms">{r.reservation_rooms.map((x) => x.rooms?.room_number).join(", ")}</td>
+                  <td data-label="Stay">{r.check_in} → {r.check_out}</td>
+                  <td data-label="Status"><span className="badge">{r.status.replace("_", " ")}</span></td>
+                  <td data-label="Balance">{money(bal, r.currency_code)} <small>of {money(r.grand_total, r.currency_code)}</small></td>
+                  <td data-label="Actions"><div className="ops-actions">
                     {["pending", "confirmed"].includes(r.status) && <>
                       <form action={transitionAction}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="intent" value="check_in" /><button className="ops-btn primary">Check in</button></form>
                       <form action={transitionAction}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="intent" value="cancel" /><button className="ops-btn danger">Cancel</button></form></>}

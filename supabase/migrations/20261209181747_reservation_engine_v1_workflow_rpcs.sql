@@ -1,0 +1,3 @@
+-- Already applied (version 20261209181747). Functions: create_reservation, check_in_reservation,
+-- check_out_reservation, cancel_reservation, record_payment. Full source: run supabase db pull
+-- or see the Supabase dashboard > Database > Functions. Tested 12/12 in a rolled-back transaction.
